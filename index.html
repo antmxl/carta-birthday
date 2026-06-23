@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Amor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{ box-sizing: border-box; }
+
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg, #0d1b2a, #1a2a4a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor{
+    text-align:center;
+    position:relative;
+    padding: 20px 0;
+}
+
+/* ====== SOBRE ====== */
+.sobre{
+    width:320px;
+    height:220px;
+    position:relative;
+    cursor:pointer;
+    margin: auto;
+    transition: transform 0.4s, opacity 0.4s;
+}
+
+/* Cuerpo del sobre */
+.sobre-cuerpo{
+    width:100%;
+    height:100%;
+    background: #ff007f;
+    border-radius: 8px;
+    position:absolute;
+    box-shadow: 0 10px 30px rgba(255,0,127,0.6);
+    overflow: hidden;
+}
+
+/* Triángulo inferior (fondo del sobre) */
+.sobre-cuerpo::after{
+    content:"";
+    position:absolute;
+    bottom:0; left:0;
+    border-left: 160px solid #d4006b;
+    border-right: 160px solid #d4006b;
+    border-top: 110px solid transparent;
+}
+
+/* Triángulo lateral izquierdo */
+.sobre-cuerpo::before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    border-top: 110px solid #e8006f;
+    border-right: 160px solid transparent;
+}
+
+/* Triángulo lateral derecho */
+.lado-derecho{
+    position:absolute;
+    top:0; right:0;
+    border-top: 110px solid #e8006f;
+    border-left: 160px solid transparent;
+    z-index:1;
+}
+
+/* Solapa superior — la que se abre */
+.solapa{
+    position:absolute;
+    top:0; left:0;
+    width:0; height:0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 115px solid #c0005a;
+    transform-origin: top center;
+    transition: transform 0.6s ease;
+    z-index:3;
+    border-radius: 4px 4px 0 0;
+}
+
+/* Icono y texto encima del sobre */
+.sobre-texto{
+    position:absolute;
+    width:100%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index:4;
+    color:white;
+    font-weight:bold;
+    pointer-events:none;
+}
+
+.sobre-texto .icono{
+    font-size: 36px;
+    display:block;
+    animation: latido 1.2s infinite;
+}
+
+.sobre-texto span{
+    font-size: 15px;
+    display:block;
+    margin-top:4px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+/* Solapa abierta */
+.abriendo .solapa{
+    transform: rotateX(180deg);
+}
+
+/* Sobre desaparece */
+.abierto .sobre{
+    transform: translateY(-30px) scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+    transition: transform 0.5s, opacity 0.5s, height 0.3s 0.4s;
+}
+
+/* ====== CARTA ====== */
+.carta{
+    width:310px;
+    background:#fff0f7;
+    padding:20px;
+    margin-top: -80px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(255,0,127,0.35);
+    border: 2px solid #ff007f;
+    transform:scale(0) translateY(20px);
+    opacity:0;
+    transition: transform 0.5s 0.3s, opacity 0.5s 0.3s;
+    position:relative;
+    z-index:1;
+}
+
+.abierto .carta{
+    transform:scale(1) translateY(0);
+    opacity:1;
+    margin-top:20px;
+}
+
+.carta h2{
+    color:#b3005a;
+    margin: 8px 0;
+}
+
+.carta p{
+    color:#2c2c2c;
+    font-size:14px;
+    line-height:1.6;
+    margin:0;
+}
+
+.foto{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* ====== CORAZONES FLOTANTES ====== */
+.corazon{
+    position:fixed;
+    font-size:20px;
+    animation:flotar linear infinite;
+    pointer-events:none;
+}
+
+@keyframes flotar{
+    0%{ transform:translateY(0) scale(1); opacity:1; }
+    100%{ transform:translateY(-100vh) scale(1.5); opacity:0; }
+}
+
+@keyframes latido{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.2); }
+    100%{ transform:scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor" id="contenedor">
+
+    <div class="sobre" id="sobre" onclick="abrirCarta()">
+        <div class="sobre-cuerpo"></div>
+        <div class="lado-derecho"></div>
+        <div class="solapa" id="solapa"></div>
+        <div class="sobre-texto">
+            <span class="icono">💌</span>
+            <span>Toca para abrir</span>
+        </div>
+    </div>
+
+    <div class="carta">
+        <img src="foto.jpg" class="foto">
+        <h2>Para el amor de mi vida</h2>
+        <p>
+          Feliz cumpleaños criaturita 💖<br><br>
+
+Ojalá te la pases muy bien el dia de hoy amor
+a esto era lo que me referia cuando te hablé de una supuesta carta
+espero que te guste el regalo que te tengo preparado para el dia que nos veamos,
+felices 21 años amorcito chiquito que acaba de nacersin en un dia como hoy. 💕
+        </p>
+    </div>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let abierto = false;
+
+function abrirCarta(){
+    if(abierto) return;
+
+    let contenedor = document.getElementById("contenedor");
+    let sobre = document.getElementById("sobre");
+
+    // Paso 1: abrir solapa
+    sobre.classList.add("abriendo");
+
+    // Paso 2: desaparecer sobre y mostrar carta
+    setTimeout(()=>{
+        contenedor.classList.add("abierto");
+        document.getElementById("musica").play();
+        crearCorazones();
+        abierto = true;
+    }, 500);
+}
+
+function crearCorazones(){
+    setInterval(()=>{
+        let c = document.createElement("div");
+        c.classList.add("corazon");
+        c.innerHTML = Math.random() > 0.5 ? "❤️" : "💗";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.bottom = "-30px";
+        c.style.animationDuration = (Math.random()*3+3) + "s";
+        document.body.appendChild(c);
+        setTimeout(()=>{ c.remove(); }, 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
